@@ -5,7 +5,7 @@
             <argument name="fileName" xsi:type="string">/var/log/log_db_cleaner.log</argument>
         </arguments>
     </virtualType>
-    <virtualType name="Mconnect\LogDbCleaner\Logger" type="Magento\Framework\Logger\Monolog">
+    <virtualType name="Mconnect\LogDbCleaner\Logger" type="Monolog\Logger">
         <arguments>
             <argument name="name" xsi:type="string">log_db_cleaner</argument>
             <argument name="handlers" xsi:type="array">

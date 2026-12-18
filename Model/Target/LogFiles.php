@@ -130,7 +130,7 @@ class LogFiles implements TargetInterface
                     $finished = false;
                     break;
                 }
-                if (@unlink($archive)) {
+                if ($this->deleteFile($archive)) {
                     $deleted++;
                 } else {
                     $errors[] = 'could not delete ' . basename($archive);
@@ -253,11 +253,15 @@ class LogFiles implements TargetInterface
      */
     private function compress(string $source, string $target): bool
     {
-        $in = @fopen($source, 'rb');
+        $in = $this->openFile($source, 'rb');
         if ($in === false) {
             return false;
         }
-        $out = @gzopen($target, 'wb6');
+        try {
+            $out = gzopen($target, 'wb6');
+        } catch (\Exception $e) {
+            $out = false;
+        }
         if ($out === false) {
             fclose($in);
             return false;
@@ -279,7 +283,7 @@ class LogFiles implements TargetInterface
             $ok = false;
         }
         if (!$ok) {
-            @unlink($target);
+            $this->deleteFile($target);
         }
         return $ok;
     }
@@ -290,13 +294,44 @@ class LogFiles implements TargetInterface
      */
     private function truncate(string $file): bool
     {
-        $handle = @fopen($file, 'r+');
+        $handle = $this->openFile($file, 'r+');
         if ($handle === false) {
             return false;
         }
         $ok = ftruncate($handle, 0);
         fclose($handle);
         return $ok;
+    }
+
+    /**
+     * Open a file; a PHP warning (turned into an exception by Magento) counts as failure.
+     *
+     * @param string $file
+     * @param string $mode
+     * @return resource|false
+     */
+    private function openFile(string $file, string $mode)
+    {
+        try {
+            return fopen($file, $mode);
+        } catch (\Exception $e) {
+            return false;
+        }
+    }
+
+    /**
+     * Delete a file; a PHP warning (turned into an exception by Magento) counts as failure.
+     *
+     * @param string $file
+     * @return bool
+     */
+    private function deleteFile(string $file): bool
+    {
+        try {
+            return unlink($file);
+        } catch (\Exception $e) {
+            return false;
+        }
     }
 
     /**

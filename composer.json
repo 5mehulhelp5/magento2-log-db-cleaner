@@ -3,7 +3,7 @@
     "description": "Trims old report events, recently viewed and compared product rows, and oversized var/log files on Magento 2 stores. Dry run by default.",
     "type": "magento2-module",
     "license": "MIT",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "keywords": [
         "magento",
         "magento2",

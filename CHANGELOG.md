@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-18)
+- Log rotation no longer hides file errors with the @ operator. Opening, gzipping and deleting a file now report a failure the same way as before, and the Magento code checks pass.
+- Cleanup messages now go only to `var/log/log_db_cleaner.log`. Before, each line was also copied into `var/log/system.log`.
+
 ## 1.0.0 (2026-12-08)
 - First release.
 - Delete rows older than a set number of days from `report_event`, `report_viewed_product_index` and `report_compared_product_index`.
