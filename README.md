@@ -52,9 +52,9 @@ If one of these tables is still large on your store, the usual cause is that Mag
 - It does not touch orders, customers, products, quotes, or anything listed under "Magento already cleans these".
 - It does not touch sub folders of `var/log` such as `var/log/debug`, or `.gz` files that do not match its own naming pattern.
 - Deleted rows cannot be brought back. Take a database backup before the first `--execute`.
-- **Reports:** Reports > Products > Views, the dashboard "Most Viewed Products" tab, and "Refresh Lifetime Statistics" for the Products Viewed report all read `report_event`. After a cleanup they only cover the days you keep. Already aggregated report data stays until you refresh lifetime statistics, so refresh recent statistics only, or set Keep Days to cover the history you need.
-- **Recently viewed and compared widgets:** customers lose items older than Keep Days from these lists.
-- **Log rotation:** a log line written in the instant between the copy and the truncate can be lost. If the server already rotates `var/log` with logrotate, leave the log target off.
+- Reports > Products > Views, the dashboard "Most Viewed Products" tab, and "Refresh Lifetime Statistics" for the Products Viewed report all read `report_event`. After a cleanup they only cover the days you keep. Already aggregated report data stays until you refresh lifetime statistics, so refresh recent statistics only, or set Keep Days to cover the history you need.
+- Customers lose items older than Keep Days from the recently viewed and compared widgets.
+- When the module rotates a log file, a line written in the instant between the copy and the truncate can be lost. If the server already rotates `var/log` with logrotate, leave the log target off.
 
 ## Settings
 
